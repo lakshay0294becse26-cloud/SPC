@@ -1,0 +1,34 @@
+/* Left Rotate an Array by K Positions
+Write a C program that reads N integers into an array and an integer K, then prints the array after rotating it to the left by K positions. K may be larger than N.
+
+Input Format
+
+- First line: an integer N.
+- Second line: N space-separated integers.
+- Third line: an integer K.
+
+Output Format
+
+- A single line with the rotated array, elements separated by single spaces.
+
+Constraints
+
+- 1 ≤ N ≤ 100
+- 0 ≤ K ≤ 1000
+- -10^4 ≤ element ≤ 10^4
+
+Sample Input
+
+5
+1 2 3 4 5
+2
+
+Sample Output
+
+3 4 5 1 2
+
+Explanation: After one left rotation: 2 3 4 5 1. After two: 3 4 5 1 2.
+*/
+
+#include <stdio.h>
+int main(void){int n,k,a[100],i;scanf("%d",&n);for(i=0;i<n;i++)scanf("%d",&a[i]);scanf("%d",&k);k%=n;for(i=0;i<n;i++)printf("%d%s",a[(i+k)%n],i==n-1?"\n":" ");return 0;}
